@@ -1,0 +1,186 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.5rem;
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Marker Felt', sans-serif;
+  background-color: #fefce8; /* Amarelo pastel */
+  min-height: 100dvh;
+  color: #1f2937;
+  overflow: hidden;
+}
+
+.topBar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 400px;
+  padding: 0.5rem 0;
+  margin-bottom: 0.5rem;
+}
+
+.titleMini {
+  font-size: 2rem;
+  color: #d946ef;
+  margin: 0;
+  text-shadow: 2px 2px 0px #fae8ff;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.progressBarContainer {
+  width: 100%;
+  height: 32px;
+  background-color: #f3f4f6;
+  border: 4px solid white;
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1), inset 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: #10b981;
+  background-image: linear-gradient(
+    45deg, 
+    rgba(255, 255, 255, 0.25) 25%, 
+    transparent 25%, 
+    transparent 50%, 
+    rgba(255, 255, 255, 0.25) 50%, 
+    rgba(255, 255, 255, 0.25) 75%, 
+    transparent 75%, 
+    transparent
+  );
+  background-size: 24px 24px;
+  border-radius: 9999px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.15);
+  animation: moveStripes 1s linear infinite;
+}
+
+@keyframes moveStripes {
+  0% { background-position: 0 0; }
+  100% { background-position: 24px 0; }
+}
+
+.progressText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #1f2937;
+  text-shadow: 0px 0px 4px white;
+}
+
+.gameArea {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 400px;
+  flex-grow: 1;
+  justify-content: center;
+  padding-bottom: 2rem;
+}
+
+/* Animações de Transição de Fase */
+.slideIn {
+  animation: slideInFromRight 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.slideOut {
+  animation: slideOutToLeft 0.6s ease-in forwards;
+}
+
+@keyframes slideInFromRight {
+  0% { transform: translateX(100vw) scale(0.8); opacity: 0; }
+  100% { transform: translateX(0) scale(1); opacity: 1; }
+}
+
+@keyframes slideOutToLeft {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(-100vw) scale(0.8); opacity: 0; }
+}
+
+/* Cartões antigos removidos do FonoGame (estão no ScratchCard) */
+
+/* Tela de Vitória */
+.winScreen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  text-align: center;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.winTitle {
+  font-size: clamp(3rem, 12vw, 4rem);
+  color: #10b981;
+  text-shadow: 3px 3px 0px #d1fae5;
+  margin-bottom: 1rem;
+}
+
+.winSubtitle {
+  font-size: 1.5rem;
+  color: #4b5563;
+  margin-bottom: 2rem;
+}
+
+.stars {
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.unifiedRestartBtn {
+  margin-top: 1rem;
+  padding: 1rem 2.5rem;
+  background: #a78bfa; /* Violeta pastel suave */
+  color: white;
+  border: none;
+  border-radius: 9999px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 8px 15px rgba(167, 139, 250, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+  width: 100%;
+  max-width: 400px;
+}
+
+.unifiedRestartBtn:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 20px rgba(167, 139, 250, 0.4), inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+  background: #8b5cf6;
+}
+
+.unifiedRestartBtn:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 8px rgba(167, 139, 250, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.1);
+}

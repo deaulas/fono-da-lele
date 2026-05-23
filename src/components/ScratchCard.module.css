@@ -1,0 +1,59 @@
+.cardContainer {
+  position: relative;
+  background-color: white;
+  border: 4px solid #e5e7eb;
+  border-radius: 24px;
+  height: 150px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.2s, border-color 0.4s, background-color 0.4s;
+  /* Crucial para funcionar o arrastar no celular sem rolar a página */
+  touch-action: none;
+}
+
+.canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  cursor: crosshair;
+  transition: opacity 0.5s ease;
+}
+
+.wordText {
+  position: relative;
+  z-index: 10;
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: bold;
+  color: #374151;
+  text-transform: lowercase;
+  pointer-events: none; /* Deixa o clique passar para o canvas embaixo */
+  user-select: none;
+  transition: color 0.4s ease;
+}
+
+/* O que acontece quando finaliza (40% pintado) */
+.completed {
+  border-color: #facc15;
+  background-color: #fef08a; /* Pinta tudo suavemente */
+  animation: bounceCard 0.4s ease;
+  pointer-events: none;
+}
+
+.fadeOut {
+  opacity: 0;
+}
+
+.textCompleted {
+  color: #854d0e;
+}
+
+@keyframes bounceCard {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05) rotate(2deg); }
+}
